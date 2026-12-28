@@ -301,7 +301,7 @@ quote
         (symbol))))
   (quote
     (quoted_list
-      (string (string_content))))
+      (string)))
   (quote
     (quoted_list
       (symbol)))
