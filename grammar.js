@@ -1,6 +1,9 @@
 const sym_first_char = /[^#0-9(){}\[\]"'~;,@`.:\s]/;
 const sym_other_chars = /[^(){}\[\]"'~;,@`.:\s]*/;
 
+// A minus can also start a negative infinity or NaN literal.
+const symbol_head = ($) => choice($._sym, "-");
+
 module.exports = grammar({
   name: "fennel",
 
@@ -260,7 +263,9 @@ module.exports = grammar({
         optional(hex_exponent),
       );
 
-      return token(choice(decimal_literal, hexadecimal_literal));
+      // Match the name after the dot as a whole, so .info is still a symbol.
+      const special = seq(choice(".", seq("-", token.immediate("."))), token.immediate(choice("inf", "nan")));
+      return choice(token(choice(decimal_literal, hexadecimal_literal)), special);
     },
 
     // In the compiler, a symbol is really anything that's left during parsing,
@@ -275,7 +280,7 @@ module.exports = grammar({
 
       const method = seq(token.immediate(prec(1, ":")), field("method", alias($._sym_immediate, $.symbol)));
 
-      return seq(alias($._sym, $.symbol), choice(method, seq(repeat1(prop), optional(method))));
+      return seq(alias(symbol_head($), $.symbol), choice(method, seq(repeat1(prop), optional(method))));
     },
 
     symbol: ($) =>
@@ -284,9 +289,9 @@ module.exports = grammar({
         "~=",
         "..",
         "$...",
-        $._sym,
+        symbol_head($),
         seq(".", repeat(seq($._sym_immediate, optional(token.immediate("."))))),
-        seq($._sym, repeat(seq(optional(token.immediate(".")), $._sym_immediate)), token.immediate(".")),
+        seq(symbol_head($), repeat(seq(optional(token.immediate(".")), $._sym_immediate)), token.immediate(".")),
       ),
 
     comment: ($) => token(seq(";", /.*/)),

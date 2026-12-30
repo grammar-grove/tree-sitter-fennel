@@ -3077,6 +3077,11 @@
     }
   },
   {
+    "type": "number",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "parameters",
     "named": true,
     "fields": {},
@@ -5061,6 +5066,10 @@
     "named": false
   },
   {
+    "type": "-",
+    "named": false
+  },
+  {
     "type": ".",
     "named": false
   },
@@ -5163,10 +5172,6 @@
   },
   {
     "type": "nil",
-    "named": true
-  },
-  {
-    "type": "number",
     "named": true
   },
   {

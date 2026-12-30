@@ -40,6 +40,49 @@ numbers
   (number))
 
 ===
+infinity and NaN
+===
+
+.inf
+-.inf
+.nan
+-.nan
+
+---
+
+(program
+  (number)
+  (number)
+  (number)
+  (number))
+
+===
+symbols resembling special numbers
+===
+
+.info
+.nanoseconds
+-.info
+math.inf
+(- .inf -.nan)
+
+---
+
+(program
+  (symbol)
+  (symbol)
+  (multi_symbol
+    (symbol)
+    (symbol))
+  (multi_symbol
+    (symbol)
+    (symbol))
+  (list
+    (symbol)
+    (number)
+    (number)))
+
+===
 strings
 ===
 
